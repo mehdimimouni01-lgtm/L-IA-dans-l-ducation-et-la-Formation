@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet — L'IA dans l'Éducation et la Formation | Master TEIP</title>
+    <meta name="description" content="Cours complet sur l'Intelligence Artificielle dans l'Éducation et la Formation — Révision Master TEIP, Examen Final.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS
+           ═══════════════════════════════════════════ */
+        :root {
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Light Theme */
+            --bg-primary: #f5f6fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #eef0f7;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --bg-glass: rgba(255,255,255,0.7);
+            --text-primary: #1a1d2e;
+            --text-secondary: #4a5068;
+            --text-tertiary: #7c82a1;
+            --border-color: #e2e5f0;
+            --border-light: #eef0f6;
+
+            /* Accent */
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a78bfa;
+            --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --accent-bg: rgba(99,102,241,0.08);
+            --accent-bg-hover: rgba(99,102,241,0.14);
+
+            /* Semantic */
+            --exam-bg: linear-gradient(135deg, #fffbeb, #fef3c7);
+            --exam-border: #f59e0b;
+            --exam-text: #92400e;
+            --exam-icon: #d97706;
+
+            --success-bg: rgba(16,185,129,0.08);
+            --success-border: #10b981;
+            --success-text: #065f46;
+
+            --danger-bg: rgba(239,68,68,0.08);
+            --danger-border: #ef4444;
+            --danger-text: #991b1b;
+
+            --info-bg: rgba(59,130,246,0.08);
+            --info-border: #3b82f6;
+            --info-text: #1e40af;
+
+            --warning-bg: rgba(245,158,11,0.08);
+            --warning-border: #f59e0b;
+            --warning-text: #92400e;
+
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+            --shadow-glow: 0 0 40px rgba(99,102,241,0.15);
+
+            /* Radius */
+            --r-sm: 8px;
+            --r-md: 12px;
+            --r-lg: 16px;
+            --r-xl: 20px;
+            --r-2xl: 24px;
+
+            /* Transitions */
+            --t-fast: 0.15s cubic-bezier(0.4,0,0.2,1);
+            --t-normal: 0.3s cubic-bezier(0.4,0,0.2,1);
+            --t-slow: 0.5s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0c0e16;
+            --bg-secondary: #13162a;
+            --bg-tertiary: #1a1e35;
+            --bg-card: #1a1e35;
+            --bg-sidebar: #10132a;
+            --bg-glass: rgba(16,18,36,0.8);
+            --text-primary: #e8eaf6;
+            --text-secondary: #a0a6c4;
+            --text-tertiary: #6b7199;
+            --border-color: #252a46;
+            --border-light: #1e2342;
+
+            --accent-bg: rgba(99,102,241,0.14);
+            --accent-bg-hover: rgba(99,102,241,0.22);
+
+            --exam-bg: linear-gradient(135deg, rgba(254,243,199,0.08), rgba(253,230,138,0.05));
+            --exam-text: #fde68a;
+            --exam-icon: #fbbf24;
+
+            --success-bg: rgba(16,185,129,0.1);
+            --success-text: #6ee7b7;
+            --danger-bg: rgba(239,68,68,0.1);
+            --danger-text: #fca5a5;
+            --info-bg: rgba(59,130,246,0.1);
+            --info-text: #93c5fd;
+            --warning-bg: rgba(245,158,11,0.1);
+            --warning-text: #fde68a;
+
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 60px rgba(99,102,241,0.3);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            transition: background var(--t-normal), color var(--t-normal);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════════
+           READING PROGRESS BAR
+           ═══════════════════════════════════════════ */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            border-radius: 0 3px 3px 0;
+        }
+
+        /* ═══════════════════════════════════════════
+           TOP NAV BAR
+           ═══════════════════════════════════════════ */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            transition: background var(--t-normal), border-color var(--t-normal), box-shadow var(--t-normal);
+        }
+
+        .topbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .topbar-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: var(--r-sm);
+            transition: background var(--t-fast);
+        }
+        .topbar-menu-btn:hover { background: var(--accent-bg); }
+
+        @media (max-width:1024px) {
+            .topbar-menu-btn { display: flex; }
+        }
+
+        .topbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .topbar-logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+        }
+
+        .topbar-spacer { flex: 1; }
+
+        .topbar-chapter-indicator {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color var(--t-fast);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            border-radius: 50px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-tertiary);
+            cursor: pointer;
+            outline: none;
+            transition: all var(--t-normal);
+            flex-shrink: 0;
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent-1);
+            box-shadow: 0 0 12px rgba(99,102,241,0.2);
+        }
+        .theme-toggle::after {
+            content: '☀️';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            transition: all var(--t-normal);
+        }
+        [data-theme="dark"] .theme-toggle {
+            background: #1e2345;
+            border-color: #3a3f6b;
+        }
+        [data-theme="dark"] .theme-toggle::after {
+            content: '🌙';
+            left: 26px;
+            background: #2d3260;
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO
+           ═══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            padding: 140px 40px 100px;
+            text-align: center;
+            background: var(--accent-gradient);
+            color: #fff;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.12) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 50% 80%, rgba(0,0,0,0.1) 0%, transparent 60%);
+        }
+        .hero .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .hero .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--bg-primary);
+            clip-path: ellipse(55% 100% at 50% 100%);
+            transition: background var(--t-normal);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 22px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeDown 0.7s ease both;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            animation: fadeDown 0.7s ease 0.1s both;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, #fde68a, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            max-width: 620px;
+            margin: 0 auto 36px;
+            font-weight: 400;
+            animation: fadeDown 0.7s ease 0.2s both;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s ease 0.35s both;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: block;
+        }
+        .hero-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.75;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* ═══════════════════════════════════════════
+           LAYOUT
+           ═══════════════════════════════════════════ */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        @media (max-width:1024px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* ═══════════════════════════════════════════
+           SIDEBAR
+           ═══════════════════════════════════════════ */
+        .sidebar {
+            position: sticky;
+            top: 60px;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+            transition: background var(--t-normal), border-color var(--t-normal);
+        }
+        @media (max-width:1024px) {
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 300px;
+                max-width: 85vw;
+                z-index: 99;
+                box-shadow: var(--shadow-xl);
+                height: calc(100vh - 60px);
+                border-right: 1px solid var(--border-color);
+            }
+            .sidebar.open { display: block; animation: slideIn 0.25s ease; }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .sidebar-title {
+            padding: 0 20px 18px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-tertiary);
+        }
+
+        .toc-list { list-style: none; }
+        .toc-chapter { margin-bottom: 2px; }
+
+        .toc-chapter-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--t-fast);
+            border-left: 3px solid transparent;
+            user-select: none;
+        }
+        .toc-chapter-title:hover {
+            background: var(--accent-bg);
+            color: var(--accent-1);
+            border-left-color: var(--accent-1);
+        }
+        .toc-chapter-title.active {
+            background: var(--accent-bg);
+            color: var(--accent-1);
+            border-left-color: var(--accent-1);
+        }
+        .toc-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .toc-arrow {
+            margin-left: auto;
+            font-size: 0.65rem;
+            color: var(--text-tertiary);
+            transition: transform var(--t-fast);
+        }
+        .toc-chapter.expanded .toc-arrow { transform: rotate(90deg); }
+
+        .toc-sub { list-style: none; max-height: 0; overflow: hidden; transition: max-height var(--t-normal); }
+        .toc-chapter.expanded .toc-sub { max-height: 600px; }
+
+        .toc-sub a {
+            display: block;
+            padding: 7px 20px 7px 56px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--t-fast);
+            border-left: 3px solid transparent;
+        }
+        .toc-sub a:hover, .toc-sub a.active {
+            color: var(--accent-1);
+            background: var(--accent-bg);
+            border-left-color: var(--accent-2);
+        }
+
+        /* Mobile overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            top: 60px;
+            background: rgba(0,0,0,0.4);
+            z-index: 98;
+            backdrop-filter: blur(4px);
+        }
+        .sidebar-overlay.active { display: block; }
+
+        /* ═══════════════════════════════════════════
+           MAIN CONTENT
+           ═══════════════════════════════════════════ */
+        .main-content {
+            padding: 48px 56px 120px;
+            max-width: 920px;
+            min-width: 0;
+        }
+        @media (max-width:768px) { .main-content { padding: 32px 20px 80px; } }
+        @media (max-width:480px) { .main-content { padding: 24px 16px 70px; } }
+
+        /* ═══════════════════════════════════════════
+           CHAPTER STYLES
+           ═══════════════════════════════════════════ */
+        .chapter-section {
+            margin-bottom: 72px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .chapter-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .chapter-header {
+            margin-bottom: 36px;
+            padding-bottom: 22px;
+            border-bottom: 2px solid var(--border-color);
+            transition: border-color var(--t-normal);
+        }
+        .chapter-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: var(--accent-gradient);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .chapter-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .sub-section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 44px 0 20px;
+            padding-left: 16px;
+            border-left: 4px solid var(--accent-1);
+            line-height: 1.3;
+        }
+        .h3-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 30px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .h3-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            background: var(--accent-gradient);
+            flex-shrink: 0;
+        }
+
+        /* Content text */
+        .content p { margin-bottom: 14px; color: var(--text-secondary); line-height: 1.8; }
+        .content strong { color: var(--text-primary); font-weight: 600; }
+        .content ul, .content ol { margin: 12px 0 20px 24px; color: var(--text-secondary); }
+        .content li { margin-bottom: 8px; line-height: 1.7; padding-left: 4px; }
+        .content li::marker { color: var(--accent-1); }
+
+        /* ═══════════════════════════════════════════
+           FOCUS EXAM BLOCKS (Interactive)
+           ═══════════════════════════════════════════ */
+        .focus-exam {
+            position: relative;
+            background: var(--exam-bg);
+            border: 2px solid var(--exam-border);
+            border-radius: var(--r-lg);
+            margin: 32px 0;
+            overflow: hidden;
+            transition: box-shadow var(--t-normal);
+        }
+        .focus-exam:hover { box-shadow: 0 4px 20px rgba(245,158,11,0.15); }
+
+        .focus-exam-trigger {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--t-fast);
+        }
+        .focus-exam-trigger:hover { background: rgba(245,158,11,0.06); }
+
+        .focus-exam-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: var(--exam-border);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+        }
+
+        .focus-exam-trigger-text {
+            flex: 1;
+        }
+        .focus-exam-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--exam-icon);
+        }
+        .focus-exam-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--exam-text);
+            margin-top: 2px;
+        }
+        .focus-exam-toggle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(245,158,11,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--exam-icon);
+            transition: transform var(--t-normal), background var(--t-fast);
+            flex-shrink: 0;
+        }
+        .focus-exam.open .focus-exam-toggle { transform: rotate(180deg); }
+
+        .focus-exam-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease;
+            padding: 0 24px;
+        }
+        .focus-exam.open .focus-exam-body {
+            max-height: 3000px;
+            padding: 0 24px 24px;
+        }
+        .focus-exam-body p, .focus-exam-body li { color: var(--exam-text); }
+        .focus-exam-body strong { color: var(--exam-text); font-weight: 700; }
+        .focus-exam-body ul, .focus-exam-body ol { margin: 10px 0 16px 20px; }
+        .focus-exam-body li { margin-bottom: 6px; font-size: 0.92rem; }
+
+        .focus-exam::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 5px; height: 100%;
+            background: var(--exam-border);
+        }
+
+        /* ═══════════════════════════════════════════
+           CALLOUTS
+           ═══════════════════════════════════════════ */
+        .callout {
+            border-radius: var(--r-md);
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            transition: transform var(--t-fast), box-shadow var(--t-fast);
+        }
+        .callout:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+        .callout-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+        .callout-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+        .callout-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+        .callout-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+        .callout-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .callout p, .callout li { color: inherit; font-size: 0.92rem; }
+
+        /* ═══════════════════════════════════════════
+           CONCEPT CARDS
+           ═══════════════════════════════════════════ */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .concept-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--r-md);
+            padding: 22px;
+            transition: all var(--t-normal);
+            cursor: default;
+        }
+        .concept-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-2);
+        }
+        .concept-card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .concept-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+        .concept-card p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0; }
+
+        /* ═══════════════════════════════════════════
+           TABLES
+           ═══════════════════════════════════════════ */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+            border-radius: var(--r-md);
+        }
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: var(--r-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            border: 1px solid var(--border-color);
+            min-width: 480px;
+        }
+        .styled-table thead { background: var(--accent-gradient); }
+        .styled-table thead th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .styled-table tbody tr {
+            background: var(--bg-card);
+            transition: background var(--t-fast);
+        }
+        .styled-table tbody tr:nth-child(even) { background: var(--bg-tertiary); }
+        .styled-table tbody tr:hover { background: var(--accent-bg-hover); }
+        .styled-table tbody td {
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-light);
+        }
+        .styled-table tbody td:first-child { font-weight: 600; color: var(--text-primary); }
+
+        /* ═══════════════════════════════════════════
+           CASE STUDY
+           ═══════════════════════════════════════════ */
+        .case-study {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--r-lg);
+            padding: 28px;
+            margin: 24px 0;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--t-normal), border-color var(--t-normal);
+        }
+        .case-study:hover { box-shadow: var(--shadow-md); border-color: var(--accent-2); }
+        .case-study-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .case-study-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: var(--accent-gradient);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.25);
+        }
+        .case-study-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+        .case-study-badge { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-1); }
+
+        /* ═══════════════════════════════════════════
+           KEY POINTS
+           ═══════════════════════════════════════════ */
+        .key-points { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+        .key-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--bg-tertiary);
+            border-radius: var(--r-sm);
+            transition: all var(--t-fast);
+        }
+        .key-point:hover { background: var(--accent-bg-hover); transform: translateX(6px); }
+        .key-point-num {
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; min-width: 28px;
+            border-radius: 8px;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-size: 0.73rem;
+            font-weight: 700;
+        }
+        .key-point-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
+        .key-point-text strong { color: var(--text-primary); }
+
+        /* ═══════════════════════════════════════════
+           PROMPT BOX
+           ═══════════════════════════════════════════ */
+        .prompt-box {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--r-md);
+            padding: 24px;
+            margin: 20px 0;
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .prompt-box::before {
+            content: '💬 PROMPT';
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            padding: 2px 12px;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 6px;
+        }
+
+        /* ═══════════════════════════════════════════
+           DESCRIPTIF PÉDAGOGIQUE
+           ═══════════════════════════════════════════ */
+        .descriptif {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--r-xl);
+            padding: 32px;
+            margin: 32px 0;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow var(--t-normal), border-color var(--t-normal);
+        }
+        .descriptif:hover { box-shadow: var(--shadow-md); border-color: var(--accent-1); }
+        .descriptif::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+        .descriptif-num {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px;
+            background: var(--accent-gradient);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .descriptif h4 { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+        .descriptif-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .descriptif-meta-item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.88rem;
+        }
+        .descriptif-meta-label {
+            font-weight: 700;
+            color: var(--accent-1);
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+        .descriptif-meta-value { color: var(--text-secondary); }
+
+        /* ═══════════════════════════════════════════
+           BACK TO TOP
+           ═══════════════════════════════════════════ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md), 0 0 20px rgba(99,102,241,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--t-normal);
+            z-index: 50;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover { transform: translateY(-3px) scale(1.08); box-shadow: var(--shadow-lg), 0 0 30px rgba(99,102,241,0.4); }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+           ═══════════════════════════════════════════ */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width:768px) {
+            .hero { padding: 120px 24px 80px; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero-stats { gap: 24px; }
+            .hero-stat-value { font-size: 1.6rem; }
+            .chapter-title { font-size: 1.5rem; }
+            .concept-grid { grid-template-columns: 1fr; }
+            .descriptif { padding: 24px 18px; }
+            .descriptif-meta-item { flex-direction: column; gap: 2px; }
+            .descriptif-meta-label { min-width: auto; }
+        }
+        @media (max-width:480px) {
+            .hero { padding: 110px 16px 70px; }
+            .topbar-chapter-indicator { display: none; }
+            .hero-stats { gap: 20px; }
+            .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; }
+        }
+
+        /* Print styles */
+        @media print {
+            .topbar, .sidebar, .back-to-top, .progress-bar, .sidebar-overlay, .theme-toggle { display: none !important; }
+            .layout { grid-template-columns: 1fr; }
+            .main-content { padding: 20px; max-width: 100%; }
+            .chapter-section { opacity: 1 !important; transform: none !important; }
+            .focus-exam-body { max-height: none !important; padding: 0 24px 24px !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Top Bar -->
+    <nav class="topbar" id="topbar">
+        <button class="topbar-menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="topbar-logo">
+            <div class="topbar-logo-icon">🎓</div>
+            <span>Master TEIP</span>
+        </div>
+        <div class="topbar-spacer"></div>
+        <span class="topbar-chapter-indicator" id="chapterIndicator"></span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"></button>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">📚 Révision Examen Final</div>
+            <h1>L'IA dans l'Éducation<br>et la <span class="highlight">Formation</span></h1>
+            <p>Cours complet pour le Master TEIP — Comprendre, intégrer et maîtriser l'Intelligence Artificielle dans vos pratiques pédagogiques.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value">5</span>
+                    <span class="hero-stat-label">Chapitres</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">12+</span>
+                    <span class="hero-stat-label">Focus Examen</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">5</span>
+                    <span class="hero-stat-label">Descriptifs</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Layout -->
+    <div class="layout">
+        <!-- Sidebar / Table of Contents -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-title">Table des matières</div>
+            <ul class="toc-list" id="tocList">
+                <!-- Introduction -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="intro">
+                        <span class="toc-num">📘</span>
+                        Introduction
+                    </div>
+                </li>
+                <!-- Chapter 1 -->
+                <li class="toc-chapter expanded">
+                    <div class="toc-chapter-title" data-target="ch1">
+                        <span class="toc-num">1</span>
+                        Comprendre l'IA
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#ch1-1">1.1 Fondements et applications</a></li>
+                        <li><a href="#ch1-2">1.2 Opportunités et limites</a></li>
+                    </ul>
+                </li>
+                <!-- Chapter 2 -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="ch2">
+                        <span class="toc-num">2</span>
+                        Éthique et responsabilité
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#ch2-1">2.1 Enjeux éthiques et juridiques</a></li>
+                        <li><a href="#ch2-2">2.2 Principes et protection</a></li>
+                    </ul>
+                </li>
+                <!-- Chapter 3 -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="ch3">
+                        <span class="toc-num">3</span>
+                        Fondamentaux techniques
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#ch3-1">3.1 Fonctionnement et prompts</a></li>
+                        <li><a href="#ch3-2">3.2 Modèles et applications</a></li>
+                    </ul>
+                </li>
+                <!-- Chapter 4 -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="ch4">
+                        <span class="toc-num">4</span>
+                        Intégrer l'IA en pédagogie
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#ch4-1">4.1 Outils pour enseigner</a></li>
+                        <li><a href="#ch4-2">4.2 Conception et inclusion</a></li>
+                    </ul>
+                </li>
+                <!-- Chapter 5 -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="ch5">
+                        <span class="toc-num">5</span>
+                        Se former en continu
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#ch5-1">5.1 Développement professionnel</a></li>
+                        <li><a href="#ch5-2">5.2 Cadres de référence</a></li>
+                    </ul>
+                </li>
+                <!-- Descriptifs -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="descriptifs">
+                        <span class="toc-num">📋</span>
+                        Descriptifs pédagogiques
+                        <span class="toc-arrow">▶</span>
+                    </div>
+                    <ul class="toc-sub">
+                        <li><a href="#desc1">Descriptif n°1</a></li>
+                        <li><a href="#desc2">Descriptif n°2</a></li>
+                        <li><a href="#desc3">Descriptif n°3</a></li>
+                        <li><a href="#desc4">Descriptif n°4</a></li>
+                        <li><a href="#desc5">Descriptif n°5</a></li>
+                    </ul>
+                </li>
+                <!-- Conclusion -->
+                <li class="toc-chapter">
+                    <div class="toc-chapter-title" data-target="conclusion">
+                        <span class="toc-num">🎯</span>
+                        Conclusion
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ═══════════════════════════════════════════
+                 INTRODUCTION
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="intro">
+                <div class="chapter-header">
+                    <div class="chapter-number">🔷 Introduction</div>
+                    <h1 class="chapter-title">L'IA transforme l'éducation</h1>
+                </div>
+                <div class="content">
+                    <p>L'<strong>Intelligence Artificielle (IA)</strong> transforme profondément l'éducation et la formation. Elle offre de nouvelles façons d'<strong>enseigner</strong>, d'<strong>apprendre</strong> et d'<strong>évaluer</strong>.</p>
+                    <p>L'enseignant ne devient pas obsolète — il devient un <strong>médiateur éclairé</strong> entre l'IA et l'apprenant.</p>
+
+                    <div class="callout callout-info">
+                        <div class="callout-title">💡 Question centrale du cours</div>
+                        <p><strong>Comment intégrer l'IA de façon efficace, éthique et pédagogiquement fondée ?</strong></p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🧠</div>
+                            <h4>Comprendre</h4>
+                            <p>Maîtriser les fondements de l'IA et ses types (faible, forte, générative).</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">⚖️</div>
+                            <h4>Éthique</h4>
+                            <p>Respecter la dignité, la vie privée et l'équité dans l'usage de l'IA.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🛠️</div>
+                            <h4>Maîtriser</h4>
+                            <p>Savoir formuler des prompts efficaces et utiliser les bons outils.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🎯</div>
+                            <h4>Intégrer</h4>
+                            <p>Mobiliser l'IA dans ses pratiques pédagogiques au quotidien.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CHAPITRE 1
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="ch1">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapitre 1</div>
+                    <h2 class="chapter-title">Comprendre l'IA au service de l'éducation et la formation</h2>
+                </div>
+                <div class="content">
+
+                    <!-- 1.1 -->
+                    <h3 class="sub-section-title" id="ch1-1">1.1 — Comprendre les fondements de l'IA et ses principales applications</h3>
+                    <h4 class="h3-title">Qu'est-ce que l'IA ?</h4>
+                    <p>L'IA est la capacité d'une machine à simuler des comportements intelligents : <strong>comprendre, raisonner, apprendre, décider</strong>. Elle repose sur des <strong>données massives</strong> (data) et des modèles mathématiques appelés <strong>algorithmes</strong>.</p>
+
+                    <!-- FOCUS: Algorithme -->
+                    <div class="focus-exam open" id="fe-algo">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les concepts de l'algorithme</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <p>Un <strong>algorithme</strong> = une suite d'instructions précises que la machine suit pour résoudre un problème.</p>
+                            <p>C'est comme une <strong>recette de cuisine</strong> : des étapes dans un ordre précis → un résultat.</p>
+                            <p>En IA, l'algorithme apprend à partir de données (ex. : il analyse des milliers de copies pour prédire une note).</p>
+                            <p><strong>3 concepts clés à retenir :</strong></p>
+                            <ul>
+                                <li><strong>Données d'entrée</strong> → ce qu'on donne à l'algorithme.</li>
+                                <li><strong>Traitement</strong> → l'algorithme analyse et calcule.</li>
+                                <li><strong>Résultat/sortie</strong> → la décision ou prédiction produite.</li>
+                            </ul>
+                            <div class="callout callout-warning">
+                                <div class="callout-title">⚠️ Important</div>
+                                <p>L'algorithme n'est pas neutre : il reflète les <strong>choix de ses concepteurs</strong> (biais possibles).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Types d'IA -->
+                    <div class="focus-exam" id="fe-types">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les différents types d'IA</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <div class="concept-grid">
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">🎯</div>
+                                    <h4>IA étroite (faible)</h4>
+                                    <p>Spécialisée dans une seule tâche. Ex. : ChatGPT, recommandation Netflix, reconnaissance vocale.</p>
+                                </div>
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">🧠</div>
+                                    <h4>IA générale (forte)</h4>
+                                    <p>Hypothétique — une IA qui ferait tout ce que fait l'humain. <strong>N'existe pas encore.</strong></p>
+                                </div>
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">✨</div>
+                                    <h4>IA générative</h4>
+                                    <p>Crée du contenu nouveau (texte, image, son, vidéo). Ex. : ChatGPT, DALL-E, Midjourney.</p>
+                                </div>
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">📊</div>
+                                    <h4>Machine Learning</h4>
+                                    <p>L'IA apprend par elle-même à partir de données, sans être explicitement programmée.</p>
+                                </div>
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">🔬</div>
+                                    <h4>Deep Learning</h4>
+                                    <p>Sous-catégorie du ML, basée sur des réseaux de neurones artificiels. Plus puissant, mais moins explicable.</p>
+                                </div>
+                                <div class="concept-card">
+                                    <div class="concept-card-icon">📐</div>
+                                    <h4>IA symbolique</h4>
+                                    <p>Basée sur des règles logiques définies par des humains (plus ancienne).</p>
+                                </div>
+                            </div>
+
+                            <h4 class="h3-title" style="margin-top: 24px;">Applications en éducation</h4>
+                            <ul>
+                                <li><strong>Tuteurs intelligents</strong> (ex. : Khan Academy AI, Khanmigo)</li>
+                                <li><strong>Correction automatique</strong> et feedback instantané</li>
+                                <li><strong>Génération de contenus</strong> pédagogiques (exercices, quiz, fiches)</li>
+                                <li><strong>Personnalisation</strong> des parcours d'apprentissage</li>
+                                <li><strong>Traduction et accessibilité</strong> (sous-titres automatiques, synthèse vocale)</li>
+                                <li><strong>Détection du décrochage scolaire</strong> (analyse comportementale)</li>
+                                <li><strong>Chatbots pédagogiques</strong> pour répondre aux questions des apprenants</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 1.2 -->
+                    <h3 class="sub-section-title" id="ch1-2">1.2 — Opportunités et limites de l'usage de l'IA</h3>
+
+                    <!-- FOCUS: Avantages/Limites -->
+                    <div class="focus-exam" id="fe-avantages">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les avantages et les limites de l'IA</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <div class="callout callout-success">
+                                <div class="callout-title">✅ Avantages / Opportunités</div>
+                                <ul>
+                                    <li><strong>Personnalisation :</strong> adapter le rythme et le contenu à chaque apprenant.</li>
+                                    <li><strong>Accessibilité :</strong> aide les apprenants en situation de handicap.</li>
+                                    <li><strong>Gain de temps</strong> pour l'enseignant : correction, génération d'exercices, planification.</li>
+                                    <li><strong>Feedback immédiat :</strong> l'apprenant sait tout de suite où il en est.</li>
+                                    <li><strong>Disponibilité 24h/24 :</strong> l'IA ne se fatigue pas.</li>
+                                    <li><strong>Engagement :</strong> formats interactifs et gamifiés favorisent la motivation.</li>
+                                    <li><strong>Analyse des données :</strong> repérer les difficultés d'un groupe ou d'un individu.</li>
+                                </ul>
+                            </div>
+                            <div class="callout callout-danger">
+                                <div class="callout-title">❌ Limites / Risques</div>
+                                <ul>
+                                    <li><strong>Hallucinations :</strong> l'IA invente des informations fausses avec assurance.</li>
+                                    <li><strong>Biais algorithmiques :</strong> si les données sont biaisées, les résultats le sont aussi.</li>
+                                    <li><strong>Dépendance :</strong> risque que l'apprenant ne réfléchisse plus par lui-même.</li>
+                                    <li><strong>Manque de sens critique :</strong> l'IA ne comprend pas vraiment, elle prédit.</li>
+                                    <li><strong>Coût et inégalités :</strong> tout le monde n'a pas accès aux mêmes outils.</li>
+                                    <li><strong>Opacité (boîte noire) :</strong> on ne comprend pas toujours comment l'IA arrive à son résultat.</li>
+                                    <li><strong>Protection des données :</strong> risque sur la confidentialité des informations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biais algorithmique -->
+                    <div class="callout callout-info">
+                        <div class="callout-title">💡 C'est quoi un biais algorithmique ?</div>
+                        <p>Un <strong>biais</strong> = une erreur systématique dans les résultats de l'IA, due à des données déséquilibrées ou des choix de conception.</p>
+                        <ul>
+                            <li><strong>Exemple recrutement :</strong> une IA entraînée sur des CV d'hommes va favoriser les candidatures masculines → discrimination involontaire.</li>
+                            <li><strong>Exemple éducatif :</strong> un outil d'IA qui reconnaît mal les accents étrangers pénalise les apprenants allophones.</li>
+                        </ul>
+                        <p><strong>Les biais viennent de :</strong> données d'entraînement incomplètes, choix des concepteurs, contexte culturel dominant.</p>
+                        <p>⚠️ L'IA ne biaise pas volontairement — elle <strong>reproduit et amplifie</strong> les inégalités déjà présentes dans les données humaines.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CHAPITRE 2
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="ch2">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapitre 2</div>
+                    <h2 class="chapter-title">Enseigner avec éthique et responsabilité</h2>
+                </div>
+                <div class="content">
+
+                    <!-- 2.1 -->
+                    <h3 class="sub-section-title" id="ch2-1">2.1 — Enjeux éthiques, juridiques et pédagogiques</h3>
+
+                    <h4 class="h3-title">Enjeux éthiques</h4>
+                    <ul>
+                        <li>L'IA doit respecter la <strong>dignité humaine</strong>, la <strong>vie privée</strong> et l'<strong>équité</strong>.</li>
+                        <li>L'enseignant doit rester le <strong>responsable pédagogique</strong> : l'IA est un outil, pas un décideur.</li>
+                        <li>Question centrale : <strong>qui est responsable si l'IA commet une erreur ?</strong> → L'humain reste responsable.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Enjeux juridiques</h4>
+                    <ul>
+                        <li><strong>RGPD</strong> (Règlement Général sur la Protection des Données) en Europe → encadre l'utilisation des données personnelles.</li>
+                        <li>Il est <strong>interdit</strong> de collecter des données sur des mineurs sans consentement parental.</li>
+                        <li>Les outils numériques utilisés à l'école doivent respecter la <strong>législation nationale</strong>.</li>
+                        <li><strong>Droits d'auteur :</strong> les productions de l'IA soulèvent des questions de propriété intellectuelle.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Enjeux pédagogiques</h4>
+                    <ul>
+                        <li>Risque de <strong>réduire l'apprentissage</strong> à la production d'outputs sans développer les compétences réelles.</li>
+                        <li>L'IA ne doit pas <strong>remplacer la réflexion</strong> de l'apprenant.</li>
+                        <li>Nécessité d'enseigner <strong>sur</strong> l'IA (ce qu'elle est) et <strong>avec</strong> l'IA (comment l'utiliser).</li>
+                    </ul>
+
+                    <!-- 2.2 -->
+                    <h3 class="sub-section-title" id="ch2-2">2.2 — Principes éthiques, protection des données, équité</h3>
+
+                    <!-- FOCUS: Principes éthiques -->
+                    <div class="focus-exam" id="fe-ethique">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les principes éthiques de l'IA et son usage éthique</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <p><strong>Grands principes éthiques de l'IA</strong> (référence : UNESCO, Commission Européenne) :</p>
+                            <div class="key-points">
+                                <div class="key-point"><div class="key-point-num">1</div><div class="key-point-text"><strong>Transparence :</strong> on doit pouvoir expliquer comment l'IA prend ses décisions.</div></div>
+                                <div class="key-point"><div class="key-point-num">2</div><div class="key-point-text"><strong>Équité :</strong> l'IA ne doit pas discriminer (selon le genre, l'origine, le handicap…).</div></div>
+                                <div class="key-point"><div class="key-point-num">3</div><div class="key-point-text"><strong>Responsabilité :</strong> un humain reste toujours responsable des décisions prises avec l'IA.</div></div>
+                                <div class="key-point"><div class="key-point-num">4</div><div class="key-point-text"><strong>Non-malfaisance :</strong> l'IA ne doit pas nuire.</div></div>
+                                <div class="key-point"><div class="key-point-num">5</div><div class="key-point-text"><strong>Bienfaisance :</strong> l'IA doit servir le bien commun.</div></div>
+                                <div class="key-point"><div class="key-point-num">6</div><div class="key-point-text"><strong>Respect de la vie privée :</strong> protéger les données personnelles.</div></div>
+                                <div class="key-point"><div class="key-point-num">7</div><div class="key-point-text"><strong>Durabilité :</strong> penser à l'impact environnemental de l'IA (consomme beaucoup d'énergie).</div></div>
+                                <div class="key-point"><div class="key-point-num">8</div><div class="key-point-text"><strong>Inclusion :</strong> l'IA doit être accessible à tous, sans créer de nouvelles inégalités.</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Étude de cas Fatima -->
+                    <div class="focus-exam" id="fe-fatima">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Étude de cas : risques liés à la vulgarisation personnelle</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <div class="case-study">
+                                <div class="case-study-header">
+                                    <div class="case-study-icon">📌</div>
+                                    <div>
+                                        <div class="case-study-badge">Cas concret</div>
+                                        <div class="case-study-title">Le cas de Fatima</div>
+                                    </div>
+                                </div>
+                                <p>Fatima, enseignante, utilise un chatbot IA gratuit pour préparer ses cours. Pour obtenir une aide personnalisée, elle y colle des informations sur ses élèves : leurs <strong>noms</strong>, leurs <strong>difficultés</strong>, leurs <strong>résultats scolaires</strong>. Elle ne réalise pas que ces données sont stockées sur des serveurs étrangers et potentiellement utilisées pour entraîner le modèle.</p>
+                            </div>
+
+                            <div class="callout callout-danger">
+                                <div class="callout-title">⚠️ Risques identifiés</div>
+                                <ul>
+                                    <li><strong>Violation du RGPD :</strong> données d'élèves mineurs partagées sans consentement.</li>
+                                    <li>Perte de contrôle sur <strong>qui accède</strong> à ces données.</li>
+                                    <li><strong>Profilage involontaire</strong> des apprenants.</li>
+                                    <li><strong>Responsabilité légale</strong> pour l'enseignante et l'établissement.</li>
+                                </ul>
+                            </div>
+
+                            <div class="callout callout-success">
+                                <div class="callout-title">✅ Ce qu'il faut faire à la place</div>
+                                <ul>
+                                    <li>Ne jamais saisir de <strong>données identifiantes</strong> dans un outil non certifié.</li>
+                                    <li>Utiliser des outils <strong>conformes RGPD</strong>.</li>
+                                    <li><strong>Anonymiser</strong> les données avant tout partage.</li>
+                                    <li>Informer les familles et obtenir leur <strong>consentement</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Mesures éthiques -->
+                    <div class="focus-exam" id="fe-mesures">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les mesures éthiques que l'enseignant doit prendre</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <div class="key-points">
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Vérifier la <strong>conformité des outils IA</strong> utilisés (RGPD, charte de l'établissement).</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Ne pas partager de <strong>données personnelles</strong> d'élèves dans les outils IA.</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text"><strong>Expliquer aux apprenants</strong> comment fonctionne l'IA et ses limites.</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Garder son <strong>jugement critique</strong> : ne pas accepter les outputs sans vérification.</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Éviter de noter uniquement sur des productions <strong>générées par l'IA</strong>.</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Assurer l'<strong>équité</strong> : tous les apprenants doivent avoir accès aux mêmes outils.</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text"><strong>Déclarer l'utilisation de l'IA</strong> dans ses pratiques (transparence).</div></div>
+                                <div class="key-point"><div class="key-point-num">✅</div><div class="key-point-text">Rester le <strong>médiateur</strong> : l'enseignant prend la décision finale, pas l'IA.</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Agentivité humaine -->
+                    <div class="focus-exam" id="fe-agentivite">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">L'agentivité humaine</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <p>L'<strong>agentivité</strong> (ou <em>human agency</em>) = la capacité d'un individu à agir de façon autonome, à faire des choix et à contrôler ses propres actions.</p>
+                            <ul>
+                                <li><strong>En contexte IA :</strong> c'est la capacité à utiliser l'IA sans en devenir dépendant — être l'acteur, pas le spectateur.</li>
+                                <li><strong>Pour l'enseignant :</strong> garder le contrôle pédagogique et ne pas déléguer sa responsabilité à la machine.</li>
+                                <li><strong>Pour l'apprenant :</strong> apprendre à utiliser l'IA comme un outil, tout en développant sa propre pensée critique.</li>
+                            </ul>
+                            <div class="callout callout-danger">
+                                <div class="callout-title">⚠️ Menace principale</div>
+                                <p>Si l'IA prend toutes les décisions, l'humain perd son autonomie → risque de <strong>déshumanisation</strong>.</p>
+                            </div>
+                            <p><strong>Objectif :</strong> maintenir une IA centrée sur l'humain (<em>human-centered AI</em>) où l'IA <strong>augmente</strong> les capacités humaines sans les remplacer.</p>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Inégalités -->
+                    <div class="focus-exam" id="fe-inegalites">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les inégalités potentielles que l'IA peut générer</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <ul>
+                                <li><strong>Fracture numérique :</strong> les apprenants sans accès à Internet ou aux outils modernes sont désavantagés.</li>
+                                <li><strong>Inégalités géographiques :</strong> l'IA est principalement développée dans des pays riches, en anglais.</li>
+                                <li><strong>Biais de genre et culturels :</strong> les algorithmes entraînés sur des données non représentatives reproduisent des discriminations.</li>
+                                <li><strong>Inégalités économiques :</strong> les meilleures IA (payantes) sont réservées à ceux qui peuvent se les offrir.</li>
+                                <li><strong>Inégalités d'alphabétisation numérique :</strong> ceux qui savent bien prompter obtiennent de meilleurs résultats.</li>
+                                <li><strong>Risque de creuser les écarts :</strong> les apprenants déjà favorisés bénéficient davantage de l'IA.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS: Usage responsable -->
+                    <div class="focus-exam" id="fe-responsable">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Comment utiliser l'IA d'une manière responsable et éthique</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <div class="key-points">
+                                <div class="key-point"><div class="key-point-num">1</div><div class="key-point-text"><strong>Vérifier</strong> toujours les informations produites par l'IA (ne pas faire confiance aveuglément).</div></div>
+                                <div class="key-point"><div class="key-point-num">2</div><div class="key-point-text"><strong>Citer l'usage de l'IA</strong> dans ses productions (transparence).</div></div>
+                                <div class="key-point"><div class="key-point-num">3</div><div class="key-point-text">Choisir des outils <strong>conformes à la législation</strong> et à la charte de l'établissement.</div></div>
+                                <div class="key-point"><div class="key-point-num">4</div><div class="key-point-text"><strong>Protéger les données personnelles</strong> : ne jamais saisir d'informations sensibles.</div></div>
+                                <div class="key-point"><div class="key-point-num">5</div><div class="key-point-text">Former les apprenants à un <strong>usage critique et éclairé</strong> de l'IA.</div></div>
+                                <div class="key-point"><div class="key-point-num">6</div><div class="key-point-text"><strong>Questionner les biais</strong> potentiels dans les réponses de l'IA.</div></div>
+                                <div class="key-point"><div class="key-point-num">7</div><div class="key-point-text">Préserver l'<strong>autonomie de l'apprenant</strong> : l'IA est une aide, pas un substitut.</div></div>
+                                <div class="key-point"><div class="key-point-num">8</div><div class="key-point-text"><strong>Respecter les droits d'auteur</strong> : le contenu généré par l'IA soulève des questions de propriété.</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CHAPITRE 3
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="ch3">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapitre 3</div>
+                    <h2 class="chapter-title">Maîtriser les fondamentaux techniques de l'IA</h2>
+                </div>
+                <div class="content">
+
+                    <!-- 3.1 -->
+                    <h3 class="sub-section-title" id="ch3-1">3.1 — Fonctionnement, types d'IA, limitations, prompts</h3>
+
+                    <h4 class="h3-title">Comment fonctionne une IA générative (ex. : ChatGPT) ?</h4>
+                    <ul>
+                        <li>Elle est entraînée sur des <strong>milliards de textes</strong> issus d'Internet.</li>
+                        <li>Elle prédit le mot le plus probable qui vient après chaque mot → c'est un <strong>modèle de langage (LLM)</strong>.</li>
+                        <li>Elle ne "comprend" pas comme un humain : elle <strong>calcule des probabilités</strong>.</li>
+                        <li>Plus les données d'entraînement sont riches et diversifiées, meilleure est l'IA.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Limitations techniques importantes</h4>
+                    <ul>
+                        <li><strong>Date de coupure</strong> (cutoff date) : l'IA ne connaît pas les événements récents.</li>
+                        <li><strong>Hallucinations :</strong> elle peut inventer des faits, des références, des auteurs — avec assurance.</li>
+                        <li><strong>Manque de mémoire</strong> (dans certains outils) : elle oublie le contexte entre les sessions.</li>
+                        <li><strong>Sensibilité au prompt :</strong> un mauvais prompt = une mauvaise réponse.</li>
+                        <li><strong>Pas d'émotions ni de conscience :</strong> elle simule, elle ne ressent pas.</li>
+                    </ul>
+
+                    <!-- FOCUS: Méthode CRAFT -->
+                    <div class="focus-exam" id="fe-craft">
+                        <div class="focus-exam-trigger" onclick="toggleFocus(this)">
+                            <div class="focus-exam-icon">🚨</div>
+                            <div class="focus-exam-trigger-text">
+                                <div class="focus-exam-label">Focus Examen</div>
+                                <div class="focus-exam-title">Les méthodes de formulation de prompt — Méthode CRAFT</div>
+                            </div>
+                            <div class="focus-exam-toggle">▼</div>
+                        </div>
+                        <div class="focus-exam-body">
+                            <p>Un <strong>prompt</strong> = la question ou instruction qu'on donne à l'IA. La qualité du prompt détermine directement la qualité de la réponse.</p>
+
+                            <div class="table-wrap">
+                                <table class="styled-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Lettre</th>
+                                            <th>Signification</th>
+                                            <th>Exemple concret</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>C</strong></td>
+                                            <td>Context (Contexte)</td>
+                                            <td>"Je suis enseignant en lycée professionnel…"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>R</strong></td>
+                                            <td>Role (Rôle)</td>
+                                            <td>"Agis en tant qu'expert en pédagogie…"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>A</strong></td>
+                                            <td>Action</td>
+                                            <td>"Rédige une activité d'apprentissage…"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>F</strong></td>
+                                            <td>Format</td>
+                                            <td>"Sous forme de tableau, en 5 étapes…"</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>T</strong></td>
+                                            <td>Target (Cible)</td>
+                                            <td>"Pour des apprenants de niveau B1 en français…"</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4 class="h3-title">Exemple de prompt CRAFT complet</h4>
+                            <div class="prompt-box">
+                                "Je suis formateur en centre de formation professionnelle <strong>(C)</strong>. Agis en tant qu'expert en ingénierie pédagogique <strong>(R)</strong>. Crée un quiz de 5 questions <strong>(A)</strong> sous forme de QCM avec les bonnes réponses en gras <strong>(F)</strong> pour évaluer la compréhension du RGPD chez des adultes débutants <strong>(T)</strong>."
+                            </div>
+
+                            <h4 class="h3-title">Autres méthodes à connaître</h4>
+                            <ul>
+                                <li><strong>RACI</strong> (Rôle, Action, Contexte, Instructions)</li>
+                                <li><strong>Zero-shot :</strong> poser une question directe sans exemple.</li>
+                                <li><strong>Few-shot :</strong> donner des exemples à l'IA pour qu'elle comprenne ce qu'on attend.</li>
+                                <li><strong>Chain of Thought :</strong> demander à l'IA de raisonner étape par étape.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3.2 -->
+                    <h3 class="sub-section-title" id="ch3-2">3.2 — Fondements et applications</h3>
+
+                    <h4 class="h3-title">Grands modèles à connaître</h4>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">💚</div>
+                            <h4>ChatGPT (OpenAI)</h4>
+                            <p>Modèle GPT-4o — le plus populaire pour la génération de texte.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🟠</div>
+                            <h4>Claude (Anthropic)</h4>
+                            <p>Orienté sécurité et éthique — très bon pour les conversations longues.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🔵</div>
+                            <h4>Gemini (Google)</h4>
+                            <p>Modèle multimodal de Google — intégré dans l'écosystème Google.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🇫🇷</div>
+                            <h4>Mistral (Français)</h4>
+                            <p>Modèle open source européen — souveraineté numérique.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🟣</div>
+                            <h4>LLaMA (Meta)</h4>
+                            <p>Open source — utilisé en recherche et personnalisation.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="h3-title">Applications concrètes en formation</h4>
+                    <ul>
+                        <li>Générer des <strong>scénarios pédagogiques</strong></li>
+                        <li>Créer des <strong>évaluations différenciées</strong></li>
+                        <li>Produire des <strong>résumés de cours</strong></li>
+                        <li>Simuler des <strong>dialogues pour les langues</strong></li>
+                        <li>Générer des <strong>images</strong> pour illustrer un cours (DALL-E, Midjourney)</li>
+                        <li>Créer des <strong>présentations</strong> automatiquement (Gamma, SlidesAI)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CHAPITRE 4
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="ch4">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapitre 4</div>
+                    <h2 class="chapter-title">Intégrer l'IA dans ses pratiques pédagogiques</h2>
+                </div>
+                <div class="content">
+
+                    <!-- 4.1 -->
+                    <h3 class="sub-section-title" id="ch4-1">4.1 — Mobiliser les outils d'IA pour l'enseignement, l'apprentissage et l'évaluation</h3>
+
+                    <h4 class="h3-title">Pour l'enseignant</h4>
+                    <ul>
+                        <li>Préparer des <strong>séquences pédagogiques</strong> plus rapidement.</li>
+                        <li>Générer des <strong>ressources différenciées</strong> selon le niveau des apprenants.</li>
+                        <li>Analyser les <strong>données d'apprentissage</strong> pour ajuster sa pédagogie.</li>
+                        <li>Créer des <strong>grilles d'évaluation</strong> et des rubriques.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Pour l'apprenant</h4>
+                    <ul>
+                        <li>Utiliser l'IA comme <strong>tuteur</strong> pour obtenir des explications supplémentaires.</li>
+                        <li>Réviser avec des <strong>quiz générés automatiquement</strong>.</li>
+                        <li>Recevoir un <strong>feedback personnalisé</strong> sur ses productions.</li>
+                        <li>Développer des <strong>projets créatifs</strong> avec l'aide de l'IA.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Pour l'évaluation</h4>
+                    <ul>
+                        <li><strong>Évaluation formative :</strong> feedback instantané via l'IA.</li>
+                        <li><strong>Évaluation sommative :</strong> générer des sujets variés pour éviter la triche.</li>
+                        <li><strong>Évaluation par compétences :</strong> l'IA aide à aligner tâches et compétences visées.</li>
+                    </ul>
+                    <div class="callout callout-warning">
+                        <div class="callout-title">⚠️ Défi majeur</div>
+                        <p>Quand l'IA peut tout produire → favoriser les <strong>tâches complexes, orales, ou ancrées dans un contexte réel</strong>.</p>
+                    </div>
+
+                    <!-- 4.2 -->
+                    <h3 class="sub-section-title" id="ch4-2">4.2 — Conception d'activités, ressources, évaluation, inclusion</h3>
+
+                    <h4 class="h3-title">Conception d'activités avec l'IA</h4>
+                    <ul>
+                        <li>Utiliser les modèles <strong>ADDIE</strong> ou <strong>SAM</strong> pour structurer la conception.</li>
+                        <li>L'IA peut générer un <strong>premier brouillon</strong> → l'enseignant ajuste et valide.</li>
+                        <li>Penser à la <strong>taxonomie de Bloom</strong> pour cibler le bon niveau cognitif.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Inclusion et accessibilité</h4>
+                    <ul>
+                        <li>L'IA peut générer des <strong>textes simplifiés</strong> pour apprenants en difficulté.</li>
+                        <li><strong>Synthèse vocale</strong>, <strong>sous-titrage automatique</strong>, <strong>traduction</strong> → aide aux apprenants allophones ou malvoyants.</li>
+                        <li>Adapter le contenu selon le principe <strong>UDL</strong> (Universal Design for Learning).</li>
+                    </ul>
+
+                    <h4 class="h3-title">Pédagogie de l'IA</h4>
+                    <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">📖</div>
+                            <h4>Enseigner SUR l'IA</h4>
+                            <p>Faire comprendre son fonctionnement, ses biais, ses limites.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🛠️</div>
+                            <h4>Enseigner AVEC l'IA</h4>
+                            <p>L'intégrer comme outil pédagogique dans la classe.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🎓</div>
+                            <h4>Littératie IA</h4>
+                            <p>Compétence essentielle du XXIe siècle (AI literacy).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CHAPITRE 5
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="ch5">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapitre 5</div>
+                    <h2 class="chapter-title">Se former en continu à l'IA</h2>
+                </div>
+                <div class="content">
+
+                    <!-- 5.1 -->
+                    <h3 class="sub-section-title" id="ch5-1">5.1 — Développement professionnel, formation, collaboration, leadership</h3>
+
+                    <h4 class="h3-title">Pourquoi se former en continu ?</h4>
+                    <ul>
+                        <li>L'IA évolue très rapidement : un outil appris aujourd'hui peut être <strong>obsolète dans 6 mois</strong>.</li>
+                        <li>Le rôle de l'enseignant doit évoluer : de <strong>transmetteur de savoirs</strong> à <strong>architecte d'apprentissage</strong>.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Comment se former ?</h4>
+                    <ul>
+                        <li><strong>Veille technologique :</strong> suivre des blogs, podcasts, newsletters (The Batch, NextIA, Educpros).</li>
+                        <li><strong>Communautés de pratique :</strong> partager avec d'autres enseignants, participer à des groupes en ligne.</li>
+                        <li><strong>Formations courtes certifiantes :</strong> Coursera, edX, FUN-MOOC (ex. : "IA pour tous" d'Andrew Ng).</li>
+                        <li><strong>Expérimentation :</strong> tester régulièrement de nouveaux outils dans un cadre sécurisé.</li>
+                        <li><strong>Réflexivité :</strong> analyser ses propres pratiques avec et sans IA.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Collaboration</h4>
+                    <ul>
+                        <li>Partager ses ressources et <strong>prompts</strong> avec ses collègues.</li>
+                        <li><strong>Co-construire</strong> des projets interdisciplinaires intégrant l'IA.</li>
+                        <li>Collaborer avec les équipes informatiques et de direction pour choisir des <strong>outils conformes</strong>.</li>
+                    </ul>
+
+                    <h4 class="h3-title">Leadership pédagogique</h4>
+                    <ul>
+                        <li>L'enseignant formé à l'IA devient une <strong>ressource pour son établissement</strong>.</li>
+                        <li>Il peut <strong>accompagner ses pairs</strong> dans la prise en main des outils.</li>
+                        <li>Il participe à la définition d'une <strong>politique d'établissement</strong> sur l'IA.</li>
+                        <li>Il incarne une posture d'<strong>apprenant permanent</strong> (lifelong learner).</li>
+                    </ul>
+
+                    <!-- 5.2 -->
+                    <h3 class="sub-section-title" id="ch5-2">5.2 — Cadres de référence</h3>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🇪🇺</div>
+                            <h4>DigComp</h4>
+                            <p>Cadre européen des compétences numériques pour les citoyens.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">👨‍🏫</div>
+                            <h4>DigCompEdu</h4>
+                            <p>Version spécifique pour les enseignants — 6 domaines de compétences numériques pédagogiques.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🌐</div>
+                            <h4>Cadre UNESCO</h4>
+                            <p>Cadre de l'UNESCO sur l'IA dans l'éducation (2023) — référence internationale.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 DESCRIPTIFS PÉDAGOGIQUES
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="descriptifs">
+                <div class="chapter-header">
+                    <div class="chapter-number">📋 Focus Examen</div>
+                    <h2 class="chapter-title">Les 5 Descriptifs Pédagogiques</h2>
+                </div>
+                <div class="content">
+
+                    <!-- Descriptif 1 -->
+                    <div class="descriptif" id="desc1">
+                        <div class="descriptif-num">📋 Descriptif n°1 — Chapitre 1</div>
+                        <h4>Comprendre l'IA</h4>
+                        <div class="descriptif-meta">
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🎯 Compétence</span>
+                                <span class="descriptif-meta-value">Comprendre les limites de l'IA et faire preuve d'agentivité humaine.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📌 Objectif</span>
+                                <span class="descriptif-meta-value">Repérer et corriger les "hallucinations" (erreurs) générées par une IA.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📝 Contexte</span>
+                                <span class="descriptif-meta-value">Vous préparez un exposé sur l'histoire de l'éducation. Pour aller plus vite, vous utilisez une IA générative pour trouver des dates historiques. Vous savez que l'IA peut inventer de fausses informations.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🔧 Tâche</span>
+                                <span class="descriptif-meta-value">Réaliser un "Fact-checking" sur un contenu généré par l'IA.</span>
+                            </div>
+                        </div>
+                        <div class="callout callout-info">
+                            <div class="callout-title">📋 Consignes</div>
+                            <ol>
+                                <li>Ouvrez un outil comme ChatGPT ou Gemini.</li>
+                                <li>Tapez : "Donne-moi 3 événements historiques importants sur l'éducation, et glisse volontairement une fausse information."</li>
+                                <li>Lisez le texte généré.</li>
+                                <li>Faites une recherche Google pour vérifier chaque information.</li>
+                                <li>Soulignez l'information fausse et corrigez-la.</li>
+                            </ol>
+                            <p><strong>Ressources :</strong> Ordinateur · IA générative · Moteur de recherche classique.</p>
+                        </div>
+                    </div>
+
+                    <!-- Descriptif 2 -->
+                    <div class="descriptif" id="desc2">
+                        <div class="descriptif-num">📋 Descriptif n°2 — Chapitre 2</div>
+                        <h4>Éthique et responsabilité</h4>
+                        <div class="descriptif-meta">
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🎯 Compétence</span>
+                                <span class="descriptif-meta-value">Appliquer les principes éthiques et protéger les données personnelles.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📌 Objectif</span>
+                                <span class="descriptif-meta-value">Identifier les risques liés à la vulgarisation personnelle et proposer une mesure préventive.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📝 Contexte</span>
+                                <span class="descriptif-meta-value">Vous êtes enseignant stagiaire. Un élève a de graves difficultés. Pour l'aider, vous voulez demander à une IA de lui créer un programme de révision sur mesure en copiant-collant son dossier complet.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🔧 Tâche</span>
+                                <span class="descriptif-meta-value">Analyser les risques éthiques de cette situation avant d'agir.</span>
+                            </div>
+                        </div>
+                        <div class="callout callout-info">
+                            <div class="callout-title">📋 Consignes</div>
+                            <ol>
+                                <li>Lisez la situation décrite dans le contexte.</li>
+                                <li>Listez deux risques majeurs pour la vie privée de l'élève.</li>
+                                <li>Rédigez une règle éthique stricte que vous allez appliquer (ex. : "Je dois toujours anonymiser…").</li>
+                            </ol>
+                            <p><strong>Ressources :</strong> Fiche de scénario · Papier · Stylo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Descriptif 3 -->
+                    <div class="descriptif" id="desc3">
+                        <div class="descriptif-num">📋 Descriptif n°3 — Chapitre 3</div>
+                        <h4>Fondamentaux techniques</h4>
+                        <div class="descriptif-meta">
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🎯 Compétence</span>
+                                <span class="descriptif-meta-value">Maîtriser les techniques fondamentales de formulation de prompts.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📌 Objectif</span>
+                                <span class="descriptif-meta-value">Rédiger un prompt efficace avec la méthode CRAFT.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📝 Contexte</span>
+                                <span class="descriptif-meta-value">Vous devez préparer une évaluation pour demain matin sur les théories de Piaget. Vous n'avez pas beaucoup de temps et décidez de vous faire aider par l'IA.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🔧 Tâche</span>
+                                <span class="descriptif-meta-value">Structurer une requête avec la méthode CRAFT.</span>
+                            </div>
+                        </div>
+                        <div class="callout callout-info">
+                            <div class="callout-title">📋 Consignes</div>
+                            <ol>
+                                <li>Ouvrez l'IA de votre choix.</li>
+                                <li>Rédigez votre prompt en respectant chaque lettre de CRAFT :
+                                    <ul>
+                                        <li><strong>Contexte :</strong> Cours de psychopédagogie sur Piaget.</li>
+                                        <li><strong>Rôle :</strong> Agis comme un professeur expert.</li>
+                                        <li><strong>Action :</strong> Rédige 3 questions à choix multiples.</li>
+                                        <li><strong>Format :</strong> Présente le résultat sous forme de tableau.</li>
+                                        <li><strong>Target :</strong> Pour des étudiants de 1ère année.</li>
+                                    </ul>
+                                </li>
+                                <li>Validez le prompt et vérifiez si le tableau généré correspond à votre demande.</li>
+                            </ol>
+                            <p><strong>Ressources :</strong> Ordinateur · IA générative · Fiche mémo CRAFT.</p>
+                        </div>
+                    </div>
+
+                    <!-- Descriptif 4 -->
+                    <div class="descriptif" id="desc4">
+                        <div class="descriptif-num">📋 Descriptif n°4 — Chapitre 4</div>
+                        <h4>Intégrer l'IA dans ses pratiques</h4>
+                        <div class="descriptif-meta">
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🎯 Compétence</span>
+                                <span class="descriptif-meta-value">Intégrer l'IA à la pédagogie pour concevoir des ressources adaptées.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📌 Objectif</span>
+                                <span class="descriptif-meta-value">Concevoir une ressource pédagogique différenciée (un texte simplifié) pour des élèves en difficulté.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📝 Contexte</span>
+                                <span class="descriptif-meta-value">Dans votre classe, certains élèves ont des difficultés de lecture. Le texte support contient un vocabulaire très complexe.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🔧 Tâche</span>
+                                <span class="descriptif-meta-value">Utiliser l'IA pour adapter et concevoir une ressource inclusive.</span>
+                            </div>
+                        </div>
+                        <div class="callout callout-info">
+                            <div class="callout-title">📋 Consignes</div>
+                            <ol>
+                                <li>Prenez le paragraphe complexe distribué par le formateur.</li>
+                                <li>Copiez-le dans l'IA avec : "Réécris ce texte en utilisant des mots très simples et des phrases courtes, pour qu'un élève de 10 ans puisse le comprendre facilement."</li>
+                                <li>Lisez le nouveau texte généré.</li>
+                                <li>Copiez ce nouveau texte dans un document Word → "Fiche Ressource Simplifiée".</li>
+                            </ol>
+                            <p><strong>Ressources :</strong> Texte complexe de départ · Outil d'IA · Logiciel de traitement de texte.</p>
+                        </div>
+                    </div>
+
+                    <!-- Descriptif 5 -->
+                    <div class="descriptif" id="desc5">
+                        <div class="descriptif-num">📋 Descriptif n°5 — Chapitre 5</div>
+                        <h4>Se former en continu</h4>
+                        <div class="descriptif-meta">
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🎯 Compétence</span>
+                                <span class="descriptif-meta-value">Mettre l'IA au service de l'apprentissage professionnel.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📌 Objectif</span>
+                                <span class="descriptif-meta-value">Utiliser l'IA comme outil de réflexion pour analyser un problème pédagogique.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">📝 Contexte</span>
+                                <span class="descriptif-meta-value">Vous venez d'animer une activité avec Padlet en classe, mais ça a été un échec : les élèves étaient dissipés et n'ont pas respecté les consignes.</span>
+                            </div>
+                            <div class="descriptif-meta-item">
+                                <span class="descriptif-meta-label">🔧 Tâche</span>
+                                <span class="descriptif-meta-value">Demander à l'IA de jouer le rôle d'un conseiller pédagogique pour vous faire réfléchir.</span>
+                            </div>
+                        </div>
+                        <div class="callout callout-info">
+                            <div class="callout-title">📋 Consignes</div>
+                            <ol>
+                                <li>Lancez une discussion avec l'IA.</li>
+                                <li>Expliquez votre problème : "Ma séance avec Padlet a échoué, les élèves écrivaient n'importe quoi."</li>
+                                <li>Donnez cette instruction : "Ne me donne pas les réponses tout de suite. Pose-moi d'abord 3 questions sur la façon dont j'ai organisé ma séance."</li>
+                                <li>Répondez aux questions de l'IA pour faire votre auto-évaluation.</li>
+                            </ol>
+                            <p><strong>Ressources :</strong> IA conversationnelle · Bloc-notes personnel.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════
+                 CONCLUSION
+                 ═══════════════════════════════════════════ -->
+            <section class="chapter-section" id="conclusion">
+                <div class="chapter-header">
+                    <div class="chapter-number">🎯 Conclusion</div>
+                    <h2 class="chapter-title">L'IA, un outil puissant au service de l'humain</h2>
+                </div>
+                <div class="content">
+                    <p>L'IA est un outil puissant qui peut transformer positivement l'éducation — mais seulement si elle est utilisée avec <strong>discernement</strong>.</p>
+                    <p>L'enseignant reste <strong>irremplaçable</strong> : sa capacité à créer du lien, à comprendre l'humain, à s'adapter, à motiver — l'IA ne peut pas l'imiter vraiment.</p>
+
+                    <h4 class="h3-title">Les 3 piliers de l'intégration réussie</h4>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🛠️</div>
+                            <h4>Compétence technique</h4>
+                            <p>Savoir utiliser les outils et formuler des prompts efficaces.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">⚖️</div>
+                            <h4>Posture éthique</h4>
+                            <p>Protéger les apprenants et respecter leurs droits.</p>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🎯</div>
+                            <h4>Agilité pédagogique</h4>
+                            <p>Adapter en permanence ses pratiques aux évolutions.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-info">
+                        <div class="callout-title">💡 Le défi majeur</div>
+                        <p>Le défi n'est pas technologique, il est <strong>humain et pédagogique</strong> : former des individus capables de <strong>penser, créer et décider</strong> dans un monde où l'IA est omniprésente.</p>
+                    </div>
+
+                    <div class="callout callout-success" style="margin-top: 24px;">
+                        <div class="callout-title">🎯 Rappel stratégique pour l'examen</div>
+                        <p>Pour chaque 🚨 FOCUS EXAMEN, prépare :</p>
+                        <ul>
+                            <li>Une <strong>définition simple</strong> (3 lignes max)</li>
+                            <li>Un <strong>exemple concret</strong></li>
+                            <li>Un <strong>enjeu ou une limite</strong></li>
+                        </ul>
+                        <p><strong>Bonne chance Mehdi ! 🎯</strong></p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+    <script>
+    (function() {
+        // ──────────────────────────
+        // Theme Toggle
+        // ──────────────────────────
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const saved = localStorage.getItem('theme');
+        if (saved) html.setAttribute('data-theme', saved);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.setAttribute('data-theme', 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        // ──────────────────────────
+        // Reading Progress
+        // ──────────────────────────
+        const progressBar = document.getElementById('progressBar');
+        function updateProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = Math.min((scrollTop / docHeight) * 100, 100);
+            progressBar.style.width = pct + '%';
+        }
+
+        // ──────────────────────────
+        // Topbar scroll effect
+        // ──────────────────────────
+        const topbar = document.getElementById('topbar');
+        function updateTopbar() {
+            topbar.classList.toggle('scrolled', window.scrollY > 20);
+        }
+
+        // ──────────────────────────
+        // Back to top
+        // ──────────────────────────
+        const backToTop = document.getElementById('backToTop');
+        function updateBackToTop() {
+            backToTop.classList.toggle('visible', window.scrollY > 600);
+        }
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ──────────────────────────
+        // Chapter indicator in topbar
+        // ──────────────────────────
+        const chapterIndicator = document.getElementById('chapterIndicator');
+        const sections = document.querySelectorAll('.chapter-section');
+        function updateChapterIndicator() {
+            let current = '';
+            sections.forEach(s => {
+                const rect = s.getBoundingClientRect();
+                if (rect.top <= 120) {
+                    const title = s.querySelector('.chapter-title');
+                    if (title) current = title.textContent;
+                }
+            });
+            chapterIndicator.textContent = current;
+        }
+
+        // ──────────────────────────
+        // Intersection Observer for fade-in
+        // ──────────────────────────
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+        sections.forEach(s => observer.observe(s));
+
+        // ──────────────────────────
+        // Sidebar TOC interactions
+        // ──────────────────────────
+        document.querySelectorAll('.toc-chapter-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const parent = title.closest('.toc-chapter');
+                const hasArrow = title.querySelector('.toc-arrow');
+                if (hasArrow) {
+                    parent.classList.toggle('expanded');
+                }
+                const target = title.getAttribute('data-target');
+                if (target) {
+                    const el = document.getElementById(target);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                        closeSidebar();
+                    }
+                }
+            });
+        });
+
+        // Active TOC tracking
+        function updateActiveToc() {
+            let activeId = '';
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top <= 150) activeId = s.id;
+            });
+            document.querySelectorAll('.toc-chapter-title').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-target') === activeId);
+            });
+        }
+
+        // ──────────────────────────
+        // Combined scroll handler
+        // ──────────────────────────
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateProgress();
+                    updateTopbar();
+                    updateBackToTop();
+                    updateChapterIndicator();
+                    updateActiveToc();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // ──────────────────────────
+        // Mobile sidebar
+        // ──────────────────────────
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        });
+        overlay.addEventListener('click', closeSidebar);
+
+        // ──────────────────────────
+        // Hero particles
+        // ──────────────────────────
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+            p.style.animationDuration = (8 + Math.random() * 12) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            p.style.opacity = 0.2 + Math.random() * 0.4;
+            particlesContainer.appendChild(p);
+        }
+
+        // Init
+        updateProgress();
+        updateTopbar();
+        updateBackToTop();
+    })();
+
+    // ──────────────────────────
+    // Focus exam toggle
+    // ──────────────────────────
+    function toggleFocus(trigger) {
+        const block = trigger.closest('.focus-exam');
+        block.classList.toggle('open');
+    }
+    </script>
+</body>
+</html>
